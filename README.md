@@ -13,7 +13,7 @@ In [Docusaurus](https://github.com/facebook/docusaurus) **v3.10.2**, a site-wide
 | System | This mod | How we know |
 |---|---|---|
 | macOS (Apple silicon) | Not supported in 0.4.0-rc.2 | Its checks drive a browser, and on macOS ModJolt starts no browser for someone else's code. After your approval the import stops with the reason; `modjolt abort` leaves the mod out. |
-| Linux | Not yet verified | This mod's checks have not been run on Linux yet. |
+| Linux | Not yet verified | Tried by the maintainers, not verified yet: the Debian 13 VM had no yarn (lab setup), so its install did not run. |
 
 Build notes: Node.js 22. Yarn. Builds the app before its checks.
 
