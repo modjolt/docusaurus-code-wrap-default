@@ -1,0 +1,79 @@
+{
+  "apexMod": 2,
+  "minEngine": "0.1.0",
+  "madeWith": "0.3.0-rc.23",
+  "id": "code-wrap-default",
+  "title": "Wrap long lines in every Docusaurus code block by default",
+  "author": "ModJolt",
+  "app": "facebook/docusaurus",
+  "upstream": "https://github.com/facebook/docusaurus.git",
+  "base": {
+    "ref": "v3.10.2",
+    "sha": "f37f9035584917a97a260b91fc2842cba4f8b94f"
+  },
+  "requires": [],
+  "checks": [
+    {
+      "name": "wrapped-by-default",
+      "run": "node \"$MODJOLT_CHECKS/wrap.mjs\" wrapped",
+      "timeout": 600
+    },
+    {
+      "name": "stock-unchanged",
+      "run": "node \"$MODJOLT_CHECKS/wrap.mjs\" unchanged",
+      "timeout": 600
+    }
+  ],
+  "files": [
+    "packages/docusaurus-theme-classic/src/__tests__/options.test.ts",
+    "packages/docusaurus-theme-classic/src/options.ts",
+    "packages/docusaurus-theme-classic/src/theme/CodeBlock/Content/String.tsx",
+    "packages/docusaurus-theme-classic/src/theme/CodeBlock/Content/index.tsx",
+    "packages/docusaurus-theme-common/src/hooks/useCodeWordWrap.ts",
+    "packages/docusaurus-theme-common/src/internal.ts",
+    "packages/docusaurus-theme-common/src/utils/__tests__/codeBlockUtils.test.ts",
+    "packages/docusaurus-theme-common/src/utils/codeBlockUtils.tsx",
+    "packages/docusaurus-theme-common/src/utils/useThemeConfig.ts",
+    "website/docs/api/themes/theme-configuration.mdx",
+    "website/docs/guides/markdown-features/markdown-features-code-blocks.mdx"
+  ],
+  "checkChanges": [
+    {
+      "at": "2026-12-13T09:18:09.732Z",
+      "reason": "fixture text only: a demo line that looked like a token assignment (flagged by the export secret scan) now assigns a region; stock baseline re-recorded on stock v3.10.2 twice, identical; no assertion changed",
+      "files": [
+        "checks/site/docs/plain.md changed",
+        "checks/stock-dom.json changed"
+      ]
+    }
+  ],
+  "guards": [
+    "stock-unchanged"
+  ],
+  "evidence": {
+    "state": "verified",
+    "proven": [
+      "wrapped-by-default"
+    ],
+    "guards": [
+      "stock-unchanged"
+    ],
+    "on": {
+      "version": "v3.10.2",
+      "commit": "f37f9035584917a97a260b91fc2842cba4f8b94f",
+      "os": "darwin-arm64",
+      "node": "22.22.1",
+      "date": "2026-12-13"
+    }
+  },
+  "setup": {
+    "install": "yarn install --frozen-lockfile",
+    "test": "node_modules/.bin/jest packages/docusaurus-theme-classic packages/docusaurus-theme-common",
+    "hints": [
+      "package.json has a build script (yarn build:packages && yarn build:website). If the app must be built before it runs: modjolt config build \"npm run build\""
+    ],
+    "run": "cd {copy} && node_modules/.bin/lerna run build --no-private --npm-client=npm && node packages/docusaurus/bin/docusaurus.mjs start \"${DOCUSAURUS_SITE:-website}\" --host 127.0.0.1 --port \"${PORT:-3417}\" --no-open",
+    "build": "node_modules/.bin/lerna run build --no-private --npm-client=npm"
+  },
+  "hash": "85b5c12980f246a44df757991f17fc1489075e97aafffdaeee4102a14e28f4a7"
+}

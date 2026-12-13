@@ -1,0 +1,304 @@
+diff --git a/packages/docusaurus-theme-classic/src/__tests__/options.test.ts b/packages/docusaurus-theme-classic/src/__tests__/options.test.ts
+index 0d21ee617c6ee8f789853e2d00df49d9ef41f730..9019cf01994d0261251290d6e5eb1c8a7252c4e6 100644
+--- a/packages/docusaurus-theme-classic/src/__tests__/options.test.ts
++++ b/packages/docusaurus-theme-classic/src/__tests__/options.test.ts
+@@ -629,6 +629,31 @@ describe('themeConfig', () => {
+       });
+     });
+ 
++    it('accepts wordWrap', () => {
++      const prismConfig = {
++        prism: {
++          ...DEFAULT_CONFIG.prism,
++          wordWrap: true,
++        },
++      };
++      expect(testValidateThemeConfig(prismConfig)).toEqual({
++        ...DEFAULT_CONFIG,
++        ...prismConfig,
++      });
++    });
++
++    it('rejects a non-boolean wordWrap', () => {
++      expect(() =>
++        testValidateThemeConfig({
++          prism: {
++            wordWrap: 'yes',
++          },
++        }),
++      ).toThrowErrorMatchingInlineSnapshot(
++        `""prism.wordWrap" must be a boolean"`,
++      );
++    });
++
+     it('rejects incomplete magic comments', () => {
+       expect(() =>
+         testValidateThemeConfig({
+diff --git a/packages/docusaurus-theme-classic/src/options.ts b/packages/docusaurus-theme-classic/src/options.ts
+index f4f84b5b1fbc8f6dcbe9b89c71c8f887629948a1..7be71b0f327dd4c5f06477039e70b41caf086c23 100644
+--- a/packages/docusaurus-theme-classic/src/options.ts
++++ b/packages/docusaurus-theme-classic/src/options.ts
+@@ -439,6 +439,7 @@ export const ThemeConfigSchema = Joi.object<ThemeConfig>({
+         }).or('line', 'block'),
+       )
+       .default(DEFAULT_CONFIG.prism.magicComments),
++    wordWrap: Joi.boolean(),
+   })
+     .default(DEFAULT_CONFIG.prism)
+     .unknown(),
+diff --git a/packages/docusaurus-theme-classic/src/theme/CodeBlock/Content/String.tsx b/packages/docusaurus-theme-classic/src/theme/CodeBlock/Content/String.tsx
+index 8e4317213436985c5c48a30b077e69bf7eb7c83e..c3806de0aa88446ed4a78385d9d060cb076ccbb2 100644
+--- a/packages/docusaurus-theme-classic/src/theme/CodeBlock/Content/String.tsx
++++ b/packages/docusaurus-theme-classic/src/theme/CodeBlock/Content/String.tsx
+@@ -11,6 +11,7 @@ import {
+   CodeBlockContextProvider,
+   type CodeBlockMetadata,
+   createCodeBlockMetadata,
++  parseCodeBlockWordWrap,
+   useCodeWordWrap,
+ } from '@docusaurus/theme-common/internal';
+ import type {Props} from '@theme/CodeBlock/Content/String';
+@@ -33,7 +34,11 @@ function useCodeBlockMetadata(props: Props): CodeBlockMetadata {
+ // TODO Docusaurus v4: move this component at the root?
+ export default function CodeBlockString(props: Props): ReactNode {
+   const metadata = useCodeBlockMetadata(props);
+-  const wordWrap = useCodeWordWrap();
++  const {prism} = useThemeConfig();
++  const wordWrap = useCodeWordWrap({
++    defaultEnabled:
++      parseCodeBlockWordWrap(props.metastring) ?? prism.wordWrap ?? false,
++  });
+   return (
+     <CodeBlockContextProvider metadata={metadata} wordWrap={wordWrap}>
+       <CodeBlockLayout />
+diff --git a/packages/docusaurus-theme-classic/src/theme/CodeBlock/Content/index.tsx b/packages/docusaurus-theme-classic/src/theme/CodeBlock/Content/index.tsx
+index dec2ddd8f22aaddcc44288ae1515327a51b56de6..f4963e6cc1dbc84e9cba985465581a59e375772e 100644
+--- a/packages/docusaurus-theme-classic/src/theme/CodeBlock/Content/index.tsx
++++ b/packages/docusaurus-theme-classic/src/theme/CodeBlock/Content/index.tsx
+@@ -31,7 +31,7 @@ const Pre = React.forwardRef<HTMLPreElement, ComponentProps<'pre'>>(
+ );
+ 
+ function Code(props: ComponentProps<'code'>) {
+-  const {metadata} = useCodeBlockContext();
++  const {metadata, wordWrap} = useCodeBlockContext();
+   return (
+     <code
+       {...props}
+@@ -42,6 +42,7 @@ function Code(props: ComponentProps<'code'>) {
+           styles.codeBlockLinesWithNumbering,
+       )}
+       style={{
++        ...wordWrap.codeStyle,
+         ...props.style,
+         counterReset:
+           metadata.lineNumbersStart === undefined
+diff --git a/packages/docusaurus-theme-common/src/hooks/useCodeWordWrap.ts b/packages/docusaurus-theme-common/src/hooks/useCodeWordWrap.ts
+index df17460c46f6b76858731bad66842800436b9fd4..8c5b11aedb7ce136c880abc585a74b8d1916586b 100644
+--- a/packages/docusaurus-theme-common/src/hooks/useCodeWordWrap.ts
++++ b/packages/docusaurus-theme-common/src/hooks/useCodeWordWrap.ts
+@@ -4,7 +4,7 @@
+  * This source code is licensed under the MIT license found in the
+  * LICENSE file in the root directory of this source tree.
+  */
+-import type {RefObject} from 'react';
++import type {CSSProperties, RefObject} from 'react';
+ import {useState, useCallback, useEffect, useRef} from 'react';
+ import {useMutationObserver} from './useMutationObserver';
+ 
+@@ -57,10 +57,31 @@ export type WordWrap = {
+   readonly isEnabled: boolean;
+   readonly isCodeScrollable: boolean;
+   readonly toggle: () => void;
++  /**
++   * Inline style to render on the `<code>` element. Only set when word wrap
++   * is enabled by default, so that the server-rendered HTML is already
++   * wrapped (no layout shift). Toggling afterwards updates the DOM directly.
++   */
++  readonly codeStyle: CSSProperties | undefined;
+ };
+ 
+-export function useCodeWordWrap(): WordWrap {
+-  const [isEnabled, setIsEnabled] = useState(false);
++// When code wrap is enabled, we want to avoid a scrollbar in any case
++// Ensure that very very long words/strings/tokens still wrap
++const wordWrapStyle: CSSProperties = {
++  whiteSpace: 'pre-wrap',
++  overflowWrap: 'anywhere',
++};
++
++export function useCodeWordWrap({
++  defaultEnabled = false,
++}: {
++  defaultEnabled?: boolean;
++} = {}): WordWrap {
++  const [isEnabled, setIsEnabled] = useState(defaultEnabled);
++  // Initial value only: later toggles are applied to the DOM in toggle()
++  const [codeStyle] = useState(() =>
++    defaultEnabled ? wordWrapStyle : undefined,
++  );
+   const [isCodeScrollable, setIsCodeScrollable] = useState<boolean>(false);
+   const codeBlockRef = useRef<HTMLPreElement>(null);
+ 
+@@ -71,8 +92,6 @@ export function useCodeWordWrap(): WordWrap {
+       codeElement.removeAttribute('style');
+     } else {
+       codeElement.style.whiteSpace = 'pre-wrap';
+-      // When code wrap is enabled, we want to avoid a scrollbar in any case
+-      // Ensure that very very long words/strings/tokens still wrap
+       codeElement.style.overflowWrap = 'anywhere';
+     }
+ 
+@@ -103,5 +122,5 @@ export function useCodeWordWrap(): WordWrap {
+     };
+   }, [updateCodeIsScrollable]);
+ 
+-  return {codeBlockRef, isEnabled, isCodeScrollable, toggle};
++  return {codeBlockRef, isEnabled, isCodeScrollable, toggle, codeStyle};
+ }
+diff --git a/packages/docusaurus-theme-common/src/internal.ts b/packages/docusaurus-theme-common/src/internal.ts
+index 02c5776173d1dcf0afa00f5f5abc1606667b4e74..d57b67fdf2cbfc5c4d9d105b800cdae7d7c468f1 100644
+--- a/packages/docusaurus-theme-common/src/internal.ts
++++ b/packages/docusaurus-theme-common/src/internal.ts
+@@ -51,6 +51,7 @@ export {
+   parseClassNameLanguage as parseLanguage,
+   parseLines,
+   getLineNumbersStart,
++  parseCodeBlockWordWrap,
+   containsLineNumbers,
+ } from './utils/codeBlockUtils';
+ 
+diff --git a/packages/docusaurus-theme-common/src/utils/__tests__/codeBlockUtils.test.ts b/packages/docusaurus-theme-common/src/utils/__tests__/codeBlockUtils.test.ts
+index 73ae42eb49e1fdf490f6a7484d11f4beded7ca15..07adbdd7fbe9d806a8329862955d2eb23d28503a 100644
+--- a/packages/docusaurus-theme-common/src/utils/__tests__/codeBlockUtils.test.ts
++++ b/packages/docusaurus-theme-common/src/utils/__tests__/codeBlockUtils.test.ts
+@@ -12,6 +12,7 @@ import {
+   parseClassNameLanguage,
+   parseLines,
+   createCodeBlockMetadata,
++  parseCodeBlockWordWrap,
+ } from '../codeBlockUtils';
+ 
+ const defaultMagicComments: MagicCommentConfig[] = [
+@@ -695,6 +696,31 @@ line
+   });
+ });
+ 
++describe('parseCodeBlockWordWrap', () => {
++  it('returns undefined when the metastring does not mention it', () => {
++    expect(parseCodeBlockWordWrap(undefined)).toBeUndefined();
++    expect(parseCodeBlockWordWrap('')).toBeUndefined();
++    expect(
++      parseCodeBlockWordWrap('title="a.js" showLineNumbers'),
++    ).toBeUndefined();
++    expect(parseCodeBlockWordWrap('wordWrapper')).toBeUndefined();
++    expect(parseCodeBlockWordWrap('wordWrap=maybe')).toBeUndefined();
++  });
++
++  it('turns word wrap on', () => {
++    expect(parseCodeBlockWordWrap('wordWrap')).toBe(true);
++    expect(parseCodeBlockWordWrap('wordWrap=true')).toBe(true);
++    expect(parseCodeBlockWordWrap('title="a.js" wordWrap {1,3}')).toBe(true);
++  });
++
++  it('turns word wrap off', () => {
++    expect(parseCodeBlockWordWrap('wordWrap=false')).toBe(false);
++    expect(parseCodeBlockWordWrap('showLineNumbers wordWrap=false')).toBe(
++      false,
++    );
++  });
++});
++
+ describe('getLineNumbersStart', () => {
+   it('with nothing set', () => {
+     expect(
+diff --git a/packages/docusaurus-theme-common/src/utils/codeBlockUtils.tsx b/packages/docusaurus-theme-common/src/utils/codeBlockUtils.tsx
+index fc18e4d44b571671e52b46d8bba7fe8d5d5cc257..8801771ce7c14e2a800f6cbc031d6801456df2f6 100644
+--- a/packages/docusaurus-theme-common/src/utils/codeBlockUtils.tsx
++++ b/packages/docusaurus-theme-common/src/utils/codeBlockUtils.tsx
+@@ -188,6 +188,27 @@ export function getLineNumbersStart({
+   return getMetaLineNumbersStart(metastring);
+ }
+ 
++/**
++ * Reads a per-block word wrap override from the code block metastring:
++ * `wordWrap` or `wordWrap=true` turns it on, `wordWrap=false` turns it off.
++ * Returns `undefined` when the metastring does not mention it, so that the
++ * site-wide `themeConfig.prism.wordWrap` default applies.
++ */
++export function parseCodeBlockWordWrap(
++  metastring: string | undefined,
++): boolean | undefined {
++  const wordWrapMeta = metastring
++    ?.split(' ')
++    .find((str) => str === 'wordWrap' || str.startsWith('wordWrap='));
++  if (wordWrapMeta === 'wordWrap' || wordWrapMeta === 'wordWrap=true') {
++    return true;
++  }
++  if (wordWrapMeta === 'wordWrap=false') {
++    return false;
++  }
++  return undefined;
++}
++
+ // TODO Docusaurus v4: remove, only kept for internal retro-compatibility
+ //  See https://github.com/facebook/docusaurus/pull/11153
+ export function containsLineNumbers(metastring?: string): boolean {
+diff --git a/packages/docusaurus-theme-common/src/utils/useThemeConfig.ts b/packages/docusaurus-theme-common/src/utils/useThemeConfig.ts
+index af9fe2c825545b195794737614ec4142e93f70b0..ead1a4c462d1148d3924a56b9134117dd53cb02c 100644
+--- a/packages/docusaurus-theme-common/src/utils/useThemeConfig.ts
++++ b/packages/docusaurus-theme-common/src/utils/useThemeConfig.ts
+@@ -64,6 +64,7 @@ export type PrismConfig = {
+   defaultLanguage?: string;
+   additionalLanguages: string[];
+   magicComments: MagicCommentConfig[];
++  wordWrap?: boolean;
+ };
+ 
+ export type FooterLinkItem = {
+diff --git a/website/docs/api/themes/theme-configuration.mdx b/website/docs/api/themes/theme-configuration.mdx
+index 62adb1f63ecfbdd86690dc2c7291ec6bb3cbb128..d9814343ce911894f3c6c5df67942322f6b2e0c2 100644
+--- a/website/docs/api/themes/theme-configuration.mdx
++++ b/website/docs/api/themes/theme-configuration.mdx
+@@ -849,6 +849,7 @@ Accepted fields:
+ | `darkTheme` | `PrismTheme` | `palenight` | The Prism theme to use for dark-theme code blocks. |
+ | `defaultLanguage` | `string` | `undefined` | The default language to use for code blocks not declaring any explicit language. |
+ | `magicComments` | `MagicCommentConfig[]` | _see below_ | The list of [magic comments](../../guides/markdown-features/markdown-features-code-blocks.mdx#custom-magic-comments). |
++| `wordWrap` | `boolean` | `false` | Wrap long lines of all code blocks by default. Readers can still toggle it per code block, and a code block can override it with `wordWrap` / `wordWrap=false` in its [meta string](../../guides/markdown-features/markdown-features-code-blocks.mdx#word-wrap). |
+ 
+ ```mdx-code-block
+ </APITable>
+diff --git a/website/docs/guides/markdown-features/markdown-features-code-blocks.mdx b/website/docs/guides/markdown-features/markdown-features-code-blocks.mdx
+index a5a3fb32f230e88d8c0d80fb9642b7777121c5cf..a39837c2d20c254dd21813705959a6ced08742ce 100644
+--- a/website/docs/guides/markdown-features/markdown-features-code-blocks.mdx
++++ b/website/docs/guides/markdown-features/markdown-features-code-blocks.mdx
+@@ -444,6 +444,30 @@ export default function MyComponent(props) {
+ </BrowserWindow>
+ ```
+ 
++## Word wrap {/* #word-wrap */}
++
++Long lines scroll sideways by default, and readers can wrap them with the "Toggle word wrap" button of each code block. To wrap every code block from the start, set [`prism.wordWrap`](../../api/themes/theme-configuration.mdx#codeblock) to `true` in your theme config. Readers can still turn wrapping off for a single code block with the same button.
++
++To override the site default for a single code block, use the `wordWrap` key within the language meta string: `wordWrap` (or `wordWrap=true`) wraps it, `wordWrap=false` does not.
++
++````md
++```bash wordWrap
++npx docusaurus deploy --out-dir build --skip-build --config docusaurus.config.js --locale en
++```
++````
++
++```mdx-code-block
++<BrowserWindow>
++```
++
++```bash wordWrap
++npx docusaurus deploy --out-dir build --skip-build --config docusaurus.config.js --locale en
++```
++
++```mdx-code-block
++</BrowserWindow>
++```
++
+ ## Interactive code editor {/* #interactive-code-editor */}
+ 
+ (Powered by [React Live](https://github.com/FormidableLabs/react-live))

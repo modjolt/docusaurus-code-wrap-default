@@ -1,0 +1,361 @@
+{
+ "plain server HTML": [
+  {
+   "html": "<div class=\"language-bash codeBlockContainer_QI74 theme-code-block\" style=\"--prism-color:#bfc7d5;--prism-background-color:#292d3e\"><div class=\"codeBlockContent_plXW\"><pre tabindex=\"0\" class=\"prism-code language-bash codeBlock_aMgS thin-scrollbar\" style=\"color:#bfc7d5;background-color:#292d3e\"><code class=\"codeBlockLines_zJUP\"><div class=\"token-line\" style=\"color:#bfc7d5\"><span class=\"token plain\">curl -fsSL https://downloads.example.test/acme-demo/install.sh | sh -s -- --channel stable --prefix /opt/acme-demo --with-shell-completion --verbose --yes</span><br></div></code></pre></div></div>",
+   "codeStyle": null,
+   "code": {
+    "whiteSpace": "pre",
+    "overflowWrap": "break-word",
+    "wordBreak": "normal",
+    "display": "block",
+    "minWidth": "100%",
+    "counterReset": "none"
+   },
+   "pre": {
+    "overflowX": "auto",
+    "whiteSpace": "pre"
+   },
+   "scrollsSideways": true,
+   "lines": 53,
+   "button": "none"
+  },
+  {
+   "html": "<div class=\"language-js codeBlockContainer_QI74 theme-code-block\" style=\"--prism-color:#bfc7d5;--prism-background-color:#292d3e\"><div class=\"codeBlockTitle_zyeJ\">acme.config.js</div><div class=\"codeBlockContent_plXW\"><pre tabindex=\"0\" class=\"prism-code language-js codeBlock_aMgS thin-scrollbar\" style=\"color:#bfc7d5;background-color:#292d3e\"><code class=\"codeBlockLines_zJUP\"><div class=\"token-line\" style=\"color:#bfc7d5\"><span class=\"token keyword module\" style=\"font-style:italic\">export</span><span class=\"token plain\"> </span><span class=\"token keyword module\" style=\"font-style:italic\">default</span><span class=\"token plain\"> </span><span class=\"token punctuation\" style=\"color:rgb(199, 146, 234)\">{</span><span class=\"token literal-property property\">name</span><span class=\"token operator\" style=\"color:rgb(137, 221, 255)\">:</span><span class=\"token plain\"> </span><span class=\"token string\" style=\"color:rgb(195, 232, 141)\">'acme-demo'</span><span class=\"token punctuation\" style=\"color:rgb(199, 146, 234)\">,</span><span class=\"token plain\"> </span><span class=\"token literal-property property\">endpoint</span><span class=\"token operator\" style=\"color:rgb(137, 221, 255)\">:</span><span class=\"token plain\"> </span><span class=\"token string\" style=\"color:rgb(195, 232, 141)\">'https://api.example.test/v1/projects/demo-project/environments/staging/deployments'</span><span class=\"token punctuation\" style=\"color:rgb(199, 146, 234)\">,</span><span class=\"token plain\"> </span><span class=\"token literal-property property\">retries</span><span class=\"token operator\" style=\"color:rgb(137, 221, 255)\">:</span><span class=\"token plain\"> </span><span class=\"token number\" style=\"color:rgb(247, 140, 108)\">3</span><span class=\"token punctuation\" style=\"color:rgb(199, 146, 234)\">}</span><span class=\"token punctuation\" style=\"color:rgb(199, 146, 234)\">;</span><br></div></code></pre></div></div>",
+   "codeStyle": null,
+   "code": {
+    "whiteSpace": "pre",
+    "overflowWrap": "break-word",
+    "wordBreak": "normal",
+    "display": "block",
+    "minWidth": "100%",
+    "counterReset": "none"
+   },
+   "pre": {
+    "overflowX": "auto",
+    "whiteSpace": "pre"
+   },
+   "scrollsSideways": true,
+   "lines": 53,
+   "button": "none"
+  },
+  {
+   "html": "<div class=\"language-js codeBlockContainer_QI74 theme-code-block\" style=\"--prism-color:#bfc7d5;--prism-background-color:#292d3e\"><div class=\"codeBlockContent_plXW\"><pre tabindex=\"0\" class=\"prism-code language-js codeBlock_aMgS thin-scrollbar\" style=\"color:#bfc7d5;background-color:#292d3e\"><code class=\"codeBlockLines_zJUP codeBlockLinesWithNumbering_XTlw\" style=\"counter-reset:line-count 0\"><div class=\"token-line codeLine_xLS_\" style=\"color:#bfc7d5\"><span class=\"codeLineNumber_C0EH\"></span><span class=\"codeLineContent_uWa9\"><span class=\"token keyword\" style=\"font-style:italic\">const</span><span class=\"token plain\"> region </span><span class=\"token operator\" style=\"color:rgb(137, 221, 255)\">=</span><span class=\"token plain\"> </span><span class=\"token string\" style=\"color:rgb(195, 232, 141)\">'eu-demo-1'</span><span class=\"token punctuation\" style=\"color:rgb(199, 146, 234)\">;</span><span class=\"token plain\"> </span><span class=\"token comment\" style=\"color:rgb(105, 112, 152);font-style:italic\">// the demo regions are listed by `acme-demo regions list --project demo-project --format table --include-deprecated`</span><span class=\"token plain\"></span></span><br></div><div class=\"token-line codeLine_xLS_\" style=\"color:#bfc7d5\"><span class=\"codeLineNumber_C0EH\"></span><span class=\"codeLineContent_uWa9\"><span class=\"token plain\"></span><span class=\"token console class-name\" style=\"color:rgb(255, 203, 107)\">console</span><span class=\"token punctuation\" style=\"color:rgb(199, 146, 234)\">.</span><span class=\"token method function property-access\" style=\"color:rgb(130, 170, 255)\">log</span><span class=\"token punctuation\" style=\"color:rgb(199, 146, 234)\">(</span><span class=\"token plain\">region</span><span class=\"token punctuation\" style=\"color:rgb(199, 146, 234)\">)</span><span class=\"token punctuation\" style=\"color:rgb(199, 146, 234)\">;</span></span><br></div></code></pre></div></div>",
+   "codeStyle": "counter-reset:line-count 0",
+   "code": {
+    "whiteSpace": "pre",
+    "overflowWrap": "break-word",
+    "wordBreak": "normal",
+    "display": "table",
+    "minWidth": "100%",
+    "counterReset": "line-count 0"
+   },
+   "pre": {
+    "overflowX": "auto",
+    "whiteSpace": "pre"
+   },
+   "scrollsSideways": true,
+   "lines": 74,
+   "button": "none"
+  },
+  {
+   "html": "<div class=\"language-text codeBlockContainer_QI74 theme-code-block\" style=\"--prism-color:#bfc7d5;--prism-background-color:#292d3e\"><div class=\"codeBlockContent_plXW\"><pre tabindex=\"0\" class=\"prism-code language-text codeBlock_aMgS thin-scrollbar\" style=\"color:#bfc7d5;background-color:#292d3e\"><code class=\"codeBlockLines_zJUP\"><div class=\"token-line\" style=\"color:#bfc7d5\"><span class=\"token plain\">acme-demo --help</span><br></div></code></pre></div></div>",
+   "codeStyle": null,
+   "code": {
+    "whiteSpace": "pre",
+    "overflowWrap": "break-word",
+    "wordBreak": "normal",
+    "display": "block",
+    "minWidth": "100%",
+    "counterReset": "none"
+   },
+   "pre": {
+    "overflowX": "auto",
+    "whiteSpace": "pre"
+   },
+   "scrollsSideways": false,
+   "lines": 53,
+   "button": "none"
+  }
+ ],
+ "plain hydrated": [
+  {
+   "html": "<div class=\"language-bash codeBlockContainer_QI74 theme-code-block\" style=\"--prism-color: #bfc7d5; --prism-background-color: #292d3e;\"><div class=\"codeBlockContent_plXW\"><pre tabindex=\"0\" class=\"prism-code language-bash codeBlock_aMgS thin-scrollbar\" style=\"color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);\"><code class=\"codeBlockLines_zJUP\"><div class=\"token-line\" style=\"color: rgb(191, 199, 213);\"><span class=\"token plain\">curl -fsSL https://downloads.example.test/acme-demo/install.sh | sh -s -- --channel stable --prefix /opt/acme-demo --with-shell-completion --verbose --yes</span><br></div></code></pre><div class=\"buttonGroup_JlRL\"><button type=\"button\" aria-label=\"Toggle word wrap\" title=\"Toggle word wrap\" class=\"clean-btn\"><svg viewBox=\"0 0 24 24\" class=\"wordWrapButtonIcon_iaVU\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z\"></path></svg></button><button type=\"button\" aria-label=\"Copy code to clipboard\" title=\"Copy\" class=\"clean-btn\"><span class=\"copyButtonIcons_tWVb\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" class=\"copyButtonIcon_dgtC\"><path fill=\"currentColor\" d=\"M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z\"></path></svg><svg viewBox=\"0 0 24 24\" class=\"copyButtonSuccessIcon_BI59\"><path fill=\"currentColor\" d=\"M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z\"></path></svg></span></button></div></div></div>",
+   "codeStyle": null,
+   "code": {
+    "whiteSpace": "pre",
+    "overflowWrap": "break-word",
+    "wordBreak": "normal",
+    "display": "block",
+    "minWidth": "100%",
+    "counterReset": "none"
+   },
+   "pre": {
+    "overflowX": "auto",
+    "whiteSpace": "pre"
+   },
+   "scrollsSideways": true,
+   "lines": 53,
+   "button": "shown"
+  },
+  {
+   "html": "<div class=\"language-js codeBlockContainer_QI74 theme-code-block\" style=\"--prism-color: #bfc7d5; --prism-background-color: #292d3e;\"><div class=\"codeBlockTitle_zyeJ\">acme.config.js</div><div class=\"codeBlockContent_plXW\"><pre tabindex=\"0\" class=\"prism-code language-js codeBlock_aMgS thin-scrollbar\" style=\"color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);\"><code class=\"codeBlockLines_zJUP\"><div class=\"token-line\" style=\"color: rgb(191, 199, 213);\"><span class=\"token keyword module\" style=\"font-style: italic;\">export</span><span class=\"token plain\"> </span><span class=\"token keyword module\" style=\"font-style: italic;\">default</span><span class=\"token plain\"> </span><span class=\"token punctuation\" style=\"color: rgb(199, 146, 234);\">{</span><span class=\"token literal-property property\">name</span><span class=\"token operator\" style=\"color: rgb(137, 221, 255);\">:</span><span class=\"token plain\"> </span><span class=\"token string\" style=\"color: rgb(195, 232, 141);\">'acme-demo'</span><span class=\"token punctuation\" style=\"color: rgb(199, 146, 234);\">,</span><span class=\"token plain\"> </span><span class=\"token literal-property property\">endpoint</span><span class=\"token operator\" style=\"color: rgb(137, 221, 255);\">:</span><span class=\"token plain\"> </span><span class=\"token string\" style=\"color: rgb(195, 232, 141);\">'https://api.example.test/v1/projects/demo-project/environments/staging/deployments'</span><span class=\"token punctuation\" style=\"color: rgb(199, 146, 234);\">,</span><span class=\"token plain\"> </span><span class=\"token literal-property property\">retries</span><span class=\"token operator\" style=\"color: rgb(137, 221, 255);\">:</span><span class=\"token plain\"> </span><span class=\"token number\" style=\"color: rgb(247, 140, 108);\">3</span><span class=\"token punctuation\" style=\"color: rgb(199, 146, 234);\">}</span><span class=\"token punctuation\" style=\"color: rgb(199, 146, 234);\">;</span><br></div></code></pre><div class=\"buttonGroup_JlRL\"><button type=\"button\" aria-label=\"Toggle word wrap\" title=\"Toggle word wrap\" class=\"clean-btn\"><svg viewBox=\"0 0 24 24\" class=\"wordWrapButtonIcon_iaVU\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z\"></path></svg></button><button type=\"button\" aria-label=\"Copy code to clipboard\" title=\"Copy\" class=\"clean-btn\"><span class=\"copyButtonIcons_tWVb\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" class=\"copyButtonIcon_dgtC\"><path fill=\"currentColor\" d=\"M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z\"></path></svg><svg viewBox=\"0 0 24 24\" class=\"copyButtonSuccessIcon_BI59\"><path fill=\"currentColor\" d=\"M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z\"></path></svg></span></button></div></div></div>",
+   "codeStyle": null,
+   "code": {
+    "whiteSpace": "pre",
+    "overflowWrap": "break-word",
+    "wordBreak": "normal",
+    "display": "block",
+    "minWidth": "100%",
+    "counterReset": "none"
+   },
+   "pre": {
+    "overflowX": "auto",
+    "whiteSpace": "pre"
+   },
+   "scrollsSideways": true,
+   "lines": 53,
+   "button": "shown"
+  },
+  {
+   "html": "<div class=\"language-js codeBlockContainer_QI74 theme-code-block\" style=\"--prism-color: #bfc7d5; --prism-background-color: #292d3e;\"><div class=\"codeBlockContent_plXW\"><pre tabindex=\"0\" class=\"prism-code language-js codeBlock_aMgS thin-scrollbar\" style=\"color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);\"><code class=\"codeBlockLines_zJUP codeBlockLinesWithNumbering_XTlw\" style=\"counter-reset: line-count 0;\"><div class=\"token-line codeLine_xLS_\" style=\"color: rgb(191, 199, 213);\"><span class=\"codeLineNumber_C0EH\"></span><span class=\"codeLineContent_uWa9\"><span class=\"token keyword\" style=\"font-style: italic;\">const</span><span class=\"token plain\"> region </span><span class=\"token operator\" style=\"color: rgb(137, 221, 255);\">=</span><span class=\"token plain\"> </span><span class=\"token string\" style=\"color: rgb(195, 232, 141);\">'eu-demo-1'</span><span class=\"token punctuation\" style=\"color: rgb(199, 146, 234);\">;</span><span class=\"token plain\"> </span><span class=\"token comment\" style=\"color: rgb(105, 112, 152); font-style: italic;\">// the demo regions are listed by `acme-demo regions list --project demo-project --format table --include-deprecated`</span><span class=\"token plain\"></span></span><br></div><div class=\"token-line codeLine_xLS_\" style=\"color: rgb(191, 199, 213);\"><span class=\"codeLineNumber_C0EH\"></span><span class=\"codeLineContent_uWa9\"><span class=\"token plain\"></span><span class=\"token console class-name\" style=\"color: rgb(255, 203, 107);\">console</span><span class=\"token punctuation\" style=\"color: rgb(199, 146, 234);\">.</span><span class=\"token method function property-access\" style=\"color: rgb(130, 170, 255);\">log</span><span class=\"token punctuation\" style=\"color: rgb(199, 146, 234);\">(</span><span class=\"token plain\">region</span><span class=\"token punctuation\" style=\"color: rgb(199, 146, 234);\">)</span><span class=\"token punctuation\" style=\"color: rgb(199, 146, 234);\">;</span></span><br></div></code></pre><div class=\"buttonGroup_JlRL\"><button type=\"button\" aria-label=\"Toggle word wrap\" title=\"Toggle word wrap\" class=\"clean-btn\"><svg viewBox=\"0 0 24 24\" class=\"wordWrapButtonIcon_iaVU\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z\"></path></svg></button><button type=\"button\" aria-label=\"Copy code to clipboard\" title=\"Copy\" class=\"clean-btn\"><span class=\"copyButtonIcons_tWVb\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" class=\"copyButtonIcon_dgtC\"><path fill=\"currentColor\" d=\"M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z\"></path></svg><svg viewBox=\"0 0 24 24\" class=\"copyButtonSuccessIcon_BI59\"><path fill=\"currentColor\" d=\"M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z\"></path></svg></span></button></div></div></div>",
+   "codeStyle": "counter-reset: line-count 0;",
+   "code": {
+    "whiteSpace": "pre",
+    "overflowWrap": "break-word",
+    "wordBreak": "normal",
+    "display": "table",
+    "minWidth": "100%",
+    "counterReset": "line-count 0"
+   },
+   "pre": {
+    "overflowX": "auto",
+    "whiteSpace": "pre"
+   },
+   "scrollsSideways": true,
+   "lines": 74,
+   "button": "shown"
+  },
+  {
+   "html": "<div class=\"language-text codeBlockContainer_QI74 theme-code-block\" style=\"--prism-color: #bfc7d5; --prism-background-color: #292d3e;\"><div class=\"codeBlockContent_plXW\"><pre tabindex=\"0\" class=\"prism-code language-text codeBlock_aMgS thin-scrollbar\" style=\"color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);\"><code class=\"codeBlockLines_zJUP\"><div class=\"token-line\" style=\"color: rgb(191, 199, 213);\"><span class=\"token plain\">acme-demo --help</span><br></div></code></pre><div class=\"buttonGroup_JlRL\"><button type=\"button\" aria-label=\"Copy code to clipboard\" title=\"Copy\" class=\"clean-btn\"><span class=\"copyButtonIcons_tWVb\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" class=\"copyButtonIcon_dgtC\"><path fill=\"currentColor\" d=\"M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z\"></path></svg><svg viewBox=\"0 0 24 24\" class=\"copyButtonSuccessIcon_BI59\"><path fill=\"currentColor\" d=\"M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z\"></path></svg></span></button></div></div></div>",
+   "codeStyle": null,
+   "code": {
+    "whiteSpace": "pre",
+    "overflowWrap": "break-word",
+    "wordBreak": "normal",
+    "display": "block",
+    "minWidth": "100%",
+    "counterReset": "none"
+   },
+   "pre": {
+    "overflowX": "auto",
+    "whiteSpace": "pre"
+   },
+   "scrollsSideways": false,
+   "lines": 53,
+   "button": "none"
+  }
+ ],
+ "plain block 0 toggled once": [
+  {
+   "html": "<div class=\"language-bash codeBlockContainer_QI74 theme-code-block\" style=\"--prism-color: #bfc7d5; --prism-background-color: #292d3e;\"><div class=\"codeBlockContent_plXW\"><pre tabindex=\"0\" class=\"prism-code language-bash codeBlock_aMgS thin-scrollbar\" style=\"color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);\"><code class=\"codeBlockLines_zJUP\" style=\"white-space: pre-wrap; overflow-wrap: anywhere;\"><div class=\"token-line\" style=\"color: rgb(191, 199, 213);\"><span class=\"token plain\">curl -fsSL https://downloads.example.test/acme-demo/install.sh | sh -s -- --channel stable --prefix /opt/acme-demo --with-shell-completion --verbose --yes</span><br></div></code></pre><div class=\"buttonGroup_JlRL\"><button type=\"button\" aria-label=\"Toggle word wrap\" title=\"Toggle word wrap\" class=\"clean-btn wordWrapButtonEnabled_Ti8K\"><svg viewBox=\"0 0 24 24\" class=\"wordWrapButtonIcon_iaVU\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z\"></path></svg></button><button type=\"button\" aria-label=\"Copy code to clipboard\" title=\"Copy\" class=\"clean-btn\"><span class=\"copyButtonIcons_tWVb\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" class=\"copyButtonIcon_dgtC\"><path fill=\"currentColor\" d=\"M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z\"></path></svg><svg viewBox=\"0 0 24 24\" class=\"copyButtonSuccessIcon_BI59\"><path fill=\"currentColor\" d=\"M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z\"></path></svg></span></button></div></div></div>",
+   "codeStyle": "white-space: pre-wrap; overflow-wrap: anywhere;",
+   "code": {
+    "whiteSpace": "pre-wrap",
+    "overflowWrap": "anywhere",
+    "wordBreak": "normal",
+    "display": "block",
+    "minWidth": "100%",
+    "counterReset": "none"
+   },
+   "pre": {
+    "overflowX": "auto",
+    "whiteSpace": "pre"
+   },
+   "scrollsSideways": false,
+   "lines": 74,
+   "button": "pressed"
+  },
+  {
+   "html": "<div class=\"language-js codeBlockContainer_QI74 theme-code-block\" style=\"--prism-color: #bfc7d5; --prism-background-color: #292d3e;\"><div class=\"codeBlockTitle_zyeJ\">acme.config.js</div><div class=\"codeBlockContent_plXW\"><pre tabindex=\"0\" class=\"prism-code language-js codeBlock_aMgS thin-scrollbar\" style=\"color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);\"><code class=\"codeBlockLines_zJUP\"><div class=\"token-line\" style=\"color: rgb(191, 199, 213);\"><span class=\"token keyword module\" style=\"font-style: italic;\">export</span><span class=\"token plain\"> </span><span class=\"token keyword module\" style=\"font-style: italic;\">default</span><span class=\"token plain\"> </span><span class=\"token punctuation\" style=\"color: rgb(199, 146, 234);\">{</span><span class=\"token literal-property property\">name</span><span class=\"token operator\" style=\"color: rgb(137, 221, 255);\">:</span><span class=\"token plain\"> </span><span class=\"token string\" style=\"color: rgb(195, 232, 141);\">'acme-demo'</span><span class=\"token punctuation\" style=\"color: rgb(199, 146, 234);\">,</span><span class=\"token plain\"> </span><span class=\"token literal-property property\">endpoint</span><span class=\"token operator\" style=\"color: rgb(137, 221, 255);\">:</span><span class=\"token plain\"> </span><span class=\"token string\" style=\"color: rgb(195, 232, 141);\">'https://api.example.test/v1/projects/demo-project/environments/staging/deployments'</span><span class=\"token punctuation\" style=\"color: rgb(199, 146, 234);\">,</span><span class=\"token plain\"> </span><span class=\"token literal-property property\">retries</span><span class=\"token operator\" style=\"color: rgb(137, 221, 255);\">:</span><span class=\"token plain\"> </span><span class=\"token number\" style=\"color: rgb(247, 140, 108);\">3</span><span class=\"token punctuation\" style=\"color: rgb(199, 146, 234);\">}</span><span class=\"token punctuation\" style=\"color: rgb(199, 146, 234);\">;</span><br></div></code></pre><div class=\"buttonGroup_JlRL\"><button type=\"button\" aria-label=\"Toggle word wrap\" title=\"Toggle word wrap\" class=\"clean-btn\"><svg viewBox=\"0 0 24 24\" class=\"wordWrapButtonIcon_iaVU\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z\"></path></svg></button><button type=\"button\" aria-label=\"Copy code to clipboard\" title=\"Copy\" class=\"clean-btn\"><span class=\"copyButtonIcons_tWVb\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" class=\"copyButtonIcon_dgtC\"><path fill=\"currentColor\" d=\"M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z\"></path></svg><svg viewBox=\"0 0 24 24\" class=\"copyButtonSuccessIcon_BI59\"><path fill=\"currentColor\" d=\"M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z\"></path></svg></span></button></div></div></div>",
+   "codeStyle": null,
+   "code": {
+    "whiteSpace": "pre",
+    "overflowWrap": "break-word",
+    "wordBreak": "normal",
+    "display": "block",
+    "minWidth": "100%",
+    "counterReset": "none"
+   },
+   "pre": {
+    "overflowX": "auto",
+    "whiteSpace": "pre"
+   },
+   "scrollsSideways": true,
+   "lines": 53,
+   "button": "shown"
+  }
+ ],
+ "plain block 0 toggled twice": [
+  {
+   "html": "<div class=\"language-bash codeBlockContainer_QI74 theme-code-block\" style=\"--prism-color: #bfc7d5; --prism-background-color: #292d3e;\"><div class=\"codeBlockContent_plXW\"><pre tabindex=\"0\" class=\"prism-code language-bash codeBlock_aMgS thin-scrollbar\" style=\"color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);\"><code class=\"codeBlockLines_zJUP\"><div class=\"token-line\" style=\"color: rgb(191, 199, 213);\"><span class=\"token plain\">curl -fsSL https://downloads.example.test/acme-demo/install.sh | sh -s -- --channel stable --prefix /opt/acme-demo --with-shell-completion --verbose --yes</span><br></div></code></pre><div class=\"buttonGroup_JlRL\"><button type=\"button\" aria-label=\"Toggle word wrap\" title=\"Toggle word wrap\" class=\"clean-btn\"><svg viewBox=\"0 0 24 24\" class=\"wordWrapButtonIcon_iaVU\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z\"></path></svg></button><button type=\"button\" aria-label=\"Copy code to clipboard\" title=\"Copy\" class=\"clean-btn\"><span class=\"copyButtonIcons_tWVb\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" class=\"copyButtonIcon_dgtC\"><path fill=\"currentColor\" d=\"M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z\"></path></svg><svg viewBox=\"0 0 24 24\" class=\"copyButtonSuccessIcon_BI59\"><path fill=\"currentColor\" d=\"M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z\"></path></svg></span></button></div></div></div>",
+   "codeStyle": null,
+   "code": {
+    "whiteSpace": "pre",
+    "overflowWrap": "break-word",
+    "wordBreak": "normal",
+    "display": "block",
+    "minWidth": "100%",
+    "counterReset": "none"
+   },
+   "pre": {
+    "overflowX": "auto",
+    "whiteSpace": "pre"
+   },
+   "scrollsSideways": true,
+   "lines": 53,
+   "button": "shown"
+  },
+  {
+   "html": "<div class=\"language-js codeBlockContainer_QI74 theme-code-block\" style=\"--prism-color: #bfc7d5; --prism-background-color: #292d3e;\"><div class=\"codeBlockTitle_zyeJ\">acme.config.js</div><div class=\"codeBlockContent_plXW\"><pre tabindex=\"0\" class=\"prism-code language-js codeBlock_aMgS thin-scrollbar\" style=\"color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);\"><code class=\"codeBlockLines_zJUP\"><div class=\"token-line\" style=\"color: rgb(191, 199, 213);\"><span class=\"token keyword module\" style=\"font-style: italic;\">export</span><span class=\"token plain\"> </span><span class=\"token keyword module\" style=\"font-style: italic;\">default</span><span class=\"token plain\"> </span><span class=\"token punctuation\" style=\"color: rgb(199, 146, 234);\">{</span><span class=\"token literal-property property\">name</span><span class=\"token operator\" style=\"color: rgb(137, 221, 255);\">:</span><span class=\"token plain\"> </span><span class=\"token string\" style=\"color: rgb(195, 232, 141);\">'acme-demo'</span><span class=\"token punctuation\" style=\"color: rgb(199, 146, 234);\">,</span><span class=\"token plain\"> </span><span class=\"token literal-property property\">endpoint</span><span class=\"token operator\" style=\"color: rgb(137, 221, 255);\">:</span><span class=\"token plain\"> </span><span class=\"token string\" style=\"color: rgb(195, 232, 141);\">'https://api.example.test/v1/projects/demo-project/environments/staging/deployments'</span><span class=\"token punctuation\" style=\"color: rgb(199, 146, 234);\">,</span><span class=\"token plain\"> </span><span class=\"token literal-property property\">retries</span><span class=\"token operator\" style=\"color: rgb(137, 221, 255);\">:</span><span class=\"token plain\"> </span><span class=\"token number\" style=\"color: rgb(247, 140, 108);\">3</span><span class=\"token punctuation\" style=\"color: rgb(199, 146, 234);\">}</span><span class=\"token punctuation\" style=\"color: rgb(199, 146, 234);\">;</span><br></div></code></pre><div class=\"buttonGroup_JlRL\"><button type=\"button\" aria-label=\"Toggle word wrap\" title=\"Toggle word wrap\" class=\"clean-btn\"><svg viewBox=\"0 0 24 24\" class=\"wordWrapButtonIcon_iaVU\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z\"></path></svg></button><button type=\"button\" aria-label=\"Copy code to clipboard\" title=\"Copy\" class=\"clean-btn\"><span class=\"copyButtonIcons_tWVb\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" class=\"copyButtonIcon_dgtC\"><path fill=\"currentColor\" d=\"M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z\"></path></svg><svg viewBox=\"0 0 24 24\" class=\"copyButtonSuccessIcon_BI59\"><path fill=\"currentColor\" d=\"M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z\"></path></svg></span></button></div></div></div>",
+   "codeStyle": null,
+   "code": {
+    "whiteSpace": "pre",
+    "overflowWrap": "break-word",
+    "wordBreak": "normal",
+    "display": "block",
+    "minWidth": "100%",
+    "counterReset": "none"
+   },
+   "pre": {
+    "overflowX": "auto",
+    "whiteSpace": "pre"
+   },
+   "scrollsSideways": true,
+   "lines": 53,
+   "button": "shown"
+  }
+ ],
+ "plain block 2 (line numbers) toggled once": [
+  {
+   "html": "<div class=\"language-js codeBlockContainer_QI74 theme-code-block\" style=\"--prism-color: #bfc7d5; --prism-background-color: #292d3e;\"><div class=\"codeBlockContent_plXW\"><pre tabindex=\"0\" class=\"prism-code language-js codeBlock_aMgS thin-scrollbar\" style=\"color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);\"><code class=\"codeBlockLines_zJUP codeBlockLinesWithNumbering_XTlw\" style=\"counter-reset: line-count 0; white-space: pre-wrap; overflow-wrap: anywhere;\"><div class=\"token-line codeLine_xLS_\" style=\"color: rgb(191, 199, 213);\"><span class=\"codeLineNumber_C0EH\"></span><span class=\"codeLineContent_uWa9\"><span class=\"token keyword\" style=\"font-style: italic;\">const</span><span class=\"token plain\"> region </span><span class=\"token operator\" style=\"color: rgb(137, 221, 255);\">=</span><span class=\"token plain\"> </span><span class=\"token string\" style=\"color: rgb(195, 232, 141);\">'eu-demo-1'</span><span class=\"token punctuation\" style=\"color: rgb(199, 146, 234);\">;</span><span class=\"token plain\"> </span><span class=\"token comment\" style=\"color: rgb(105, 112, 152); font-style: italic;\">// the demo regions are listed by `acme-demo regions list --project demo-project --format table --include-deprecated`</span><span class=\"token plain\"></span></span><br></div><div class=\"token-line codeLine_xLS_\" style=\"color: rgb(191, 199, 213);\"><span class=\"codeLineNumber_C0EH\"></span><span class=\"codeLineContent_uWa9\"><span class=\"token plain\"></span><span class=\"token console class-name\" style=\"color: rgb(255, 203, 107);\">console</span><span class=\"token punctuation\" style=\"color: rgb(199, 146, 234);\">.</span><span class=\"token method function property-access\" style=\"color: rgb(130, 170, 255);\">log</span><span class=\"token punctuation\" style=\"color: rgb(199, 146, 234);\">(</span><span class=\"token plain\">region</span><span class=\"token punctuation\" style=\"color: rgb(199, 146, 234);\">)</span><span class=\"token punctuation\" style=\"color: rgb(199, 146, 234);\">;</span></span><br></div></code></pre><div class=\"buttonGroup_JlRL\"><button type=\"button\" aria-label=\"Toggle word wrap\" title=\"Toggle word wrap\" class=\"clean-btn wordWrapButtonEnabled_Ti8K\"><svg viewBox=\"0 0 24 24\" class=\"wordWrapButtonIcon_iaVU\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z\"></path></svg></button><button type=\"button\" aria-label=\"Copy code to clipboard\" title=\"Copy\" class=\"clean-btn\"><span class=\"copyButtonIcons_tWVb\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" class=\"copyButtonIcon_dgtC\"><path fill=\"currentColor\" d=\"M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z\"></path></svg><svg viewBox=\"0 0 24 24\" class=\"copyButtonSuccessIcon_BI59\"><path fill=\"currentColor\" d=\"M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z\"></path></svg></span></button></div></div></div>",
+   "codeStyle": "counter-reset: line-count 0; white-space: pre-wrap; overflow-wrap: anywhere;",
+   "code": {
+    "whiteSpace": "pre-wrap",
+    "overflowWrap": "anywhere",
+    "wordBreak": "normal",
+    "display": "table",
+    "minWidth": "100%",
+    "counterReset": "line-count 0"
+   },
+   "pre": {
+    "overflowX": "auto",
+    "whiteSpace": "pre"
+   },
+   "scrollsSideways": false,
+   "lines": 95,
+   "button": "pressed"
+  }
+ ],
+ "meta server HTML (wordWrap=false, none)": [
+  {
+   "html": "<div class=\"language-bash codeBlockContainer_QI74 theme-code-block\" style=\"--prism-color:#bfc7d5;--prism-background-color:#292d3e\"><div class=\"codeBlockContent_plXW\"><pre tabindex=\"0\" class=\"prism-code language-bash codeBlock_aMgS thin-scrollbar\" style=\"color:#bfc7d5;background-color:#292d3e\"><code class=\"codeBlockLines_zJUP\"><div class=\"token-line\" style=\"color:#bfc7d5\"><span class=\"token plain\">acme-demo deploy --project demo-project --environment staging --image registry.example.test/acme/demo-service:1.2.3 --replicas 3 --wait</span><br></div></code></pre></div></div>",
+   "codeStyle": null,
+   "code": {
+    "whiteSpace": "pre",
+    "overflowWrap": "break-word",
+    "wordBreak": "normal",
+    "display": "block",
+    "minWidth": "100%",
+    "counterReset": "none"
+   },
+   "pre": {
+    "overflowX": "auto",
+    "whiteSpace": "pre"
+   },
+   "scrollsSideways": true,
+   "lines": 53,
+   "button": "none"
+  },
+  {
+   "html": "<div class=\"language-bash codeBlockContainer_QI74 theme-code-block\" style=\"--prism-color:#bfc7d5;--prism-background-color:#292d3e\"><div class=\"codeBlockContent_plXW\"><pre tabindex=\"0\" class=\"prism-code language-bash codeBlock_aMgS thin-scrollbar\" style=\"color:#bfc7d5;background-color:#292d3e\"><code class=\"codeBlockLines_zJUP\"><div class=\"token-line\" style=\"color:#bfc7d5\"><span class=\"token plain\">acme-demo status --project demo-project --environment staging --output wide --show-events --show-replicas --show-health-checks</span><br></div></code></pre></div></div>",
+   "codeStyle": null,
+   "code": {
+    "whiteSpace": "pre",
+    "overflowWrap": "break-word",
+    "wordBreak": "normal",
+    "display": "block",
+    "minWidth": "100%",
+    "counterReset": "none"
+   },
+   "pre": {
+    "overflowX": "auto",
+    "whiteSpace": "pre"
+   },
+   "scrollsSideways": true,
+   "lines": 53,
+   "button": "none"
+  }
+ ],
+ "meta hydrated (wordWrap=false, none)": [
+  {
+   "html": "<div class=\"language-bash codeBlockContainer_QI74 theme-code-block\" style=\"--prism-color: #bfc7d5; --prism-background-color: #292d3e;\"><div class=\"codeBlockContent_plXW\"><pre tabindex=\"0\" class=\"prism-code language-bash codeBlock_aMgS thin-scrollbar\" style=\"color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);\"><code class=\"codeBlockLines_zJUP\"><div class=\"token-line\" style=\"color: rgb(191, 199, 213);\"><span class=\"token plain\">acme-demo deploy --project demo-project --environment staging --image registry.example.test/acme/demo-service:1.2.3 --replicas 3 --wait</span><br></div></code></pre><div class=\"buttonGroup_JlRL\"><button type=\"button\" aria-label=\"Toggle word wrap\" title=\"Toggle word wrap\" class=\"clean-btn\"><svg viewBox=\"0 0 24 24\" class=\"wordWrapButtonIcon_iaVU\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z\"></path></svg></button><button type=\"button\" aria-label=\"Copy code to clipboard\" title=\"Copy\" class=\"clean-btn\"><span class=\"copyButtonIcons_tWVb\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" class=\"copyButtonIcon_dgtC\"><path fill=\"currentColor\" d=\"M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z\"></path></svg><svg viewBox=\"0 0 24 24\" class=\"copyButtonSuccessIcon_BI59\"><path fill=\"currentColor\" d=\"M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z\"></path></svg></span></button></div></div></div>",
+   "codeStyle": null,
+   "code": {
+    "whiteSpace": "pre",
+    "overflowWrap": "break-word",
+    "wordBreak": "normal",
+    "display": "block",
+    "minWidth": "100%",
+    "counterReset": "none"
+   },
+   "pre": {
+    "overflowX": "auto",
+    "whiteSpace": "pre"
+   },
+   "scrollsSideways": true,
+   "lines": 53,
+   "button": "shown"
+  },
+  {
+   "html": "<div class=\"language-bash codeBlockContainer_QI74 theme-code-block\" style=\"--prism-color: #bfc7d5; --prism-background-color: #292d3e;\"><div class=\"codeBlockContent_plXW\"><pre tabindex=\"0\" class=\"prism-code language-bash codeBlock_aMgS thin-scrollbar\" style=\"color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);\"><code class=\"codeBlockLines_zJUP\"><div class=\"token-line\" style=\"color: rgb(191, 199, 213);\"><span class=\"token plain\">acme-demo status --project demo-project --environment staging --output wide --show-events --show-replicas --show-health-checks</span><br></div></code></pre><div class=\"buttonGroup_JlRL\"><button type=\"button\" aria-label=\"Toggle word wrap\" title=\"Toggle word wrap\" class=\"clean-btn\"><svg viewBox=\"0 0 24 24\" class=\"wordWrapButtonIcon_iaVU\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z\"></path></svg></button><button type=\"button\" aria-label=\"Copy code to clipboard\" title=\"Copy\" class=\"clean-btn\"><span class=\"copyButtonIcons_tWVb\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" class=\"copyButtonIcon_dgtC\"><path fill=\"currentColor\" d=\"M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z\"></path></svg><svg viewBox=\"0 0 24 24\" class=\"copyButtonSuccessIcon_BI59\"><path fill=\"currentColor\" d=\"M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z\"></path></svg></span></button></div></div></div>",
+   "codeStyle": null,
+   "code": {
+    "whiteSpace": "pre",
+    "overflowWrap": "break-word",
+    "wordBreak": "normal",
+    "display": "block",
+    "minWidth": "100%",
+    "counterReset": "none"
+   },
+   "pre": {
+    "overflowX": "auto",
+    "whiteSpace": "pre"
+   },
+   "scrollsSideways": true,
+   "lines": 53,
+   "button": "shown"
+  }
+ ],
+ "meta block 0 (wordWrap=false) toggled once": [
+  {
+   "html": "<div class=\"language-bash codeBlockContainer_QI74 theme-code-block\" style=\"--prism-color: #bfc7d5; --prism-background-color: #292d3e;\"><div class=\"codeBlockContent_plXW\"><pre tabindex=\"0\" class=\"prism-code language-bash codeBlock_aMgS thin-scrollbar\" style=\"color: rgb(191, 199, 213); background-color: rgb(41, 45, 62);\"><code class=\"codeBlockLines_zJUP\" style=\"white-space: pre-wrap; overflow-wrap: anywhere;\"><div class=\"token-line\" style=\"color: rgb(191, 199, 213);\"><span class=\"token plain\">acme-demo deploy --project demo-project --environment staging --image registry.example.test/acme/demo-service:1.2.3 --replicas 3 --wait</span><br></div></code></pre><div class=\"buttonGroup_JlRL\"><button type=\"button\" aria-label=\"Toggle word wrap\" title=\"Toggle word wrap\" class=\"clean-btn wordWrapButtonEnabled_Ti8K\"><svg viewBox=\"0 0 24 24\" class=\"wordWrapButtonIcon_iaVU\" aria-hidden=\"true\"><path fill=\"currentColor\" d=\"M4 19h6v-2H4v2zM20 5H4v2h16V5zm-3 6H4v2h13.25c1.1 0 2 .9 2 2s-.9 2-2 2H15v-2l-3 3l3 3v-2h2c2.21 0 4-1.79 4-4s-1.79-4-4-4z\"></path></svg></button><button type=\"button\" aria-label=\"Copy code to clipboard\" title=\"Copy\" class=\"clean-btn\"><span class=\"copyButtonIcons_tWVb\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" class=\"copyButtonIcon_dgtC\"><path fill=\"currentColor\" d=\"M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z\"></path></svg><svg viewBox=\"0 0 24 24\" class=\"copyButtonSuccessIcon_BI59\"><path fill=\"currentColor\" d=\"M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z\"></path></svg></span></button></div></div></div>",
+   "codeStyle": "white-space: pre-wrap; overflow-wrap: anywhere;",
+   "code": {
+    "whiteSpace": "pre-wrap",
+    "overflowWrap": "anywhere",
+    "wordBreak": "normal",
+    "display": "block",
+    "minWidth": "100%",
+    "counterReset": "none"
+   },
+   "pre": {
+    "overflowX": "auto",
+    "whiteSpace": "pre"
+   },
+   "scrollsSideways": false,
+   "lines": 74,
+   "button": "pressed"
+  }
+ ],
+ "console errors": []
+}
