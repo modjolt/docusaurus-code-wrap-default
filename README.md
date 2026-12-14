@@ -36,7 +36,7 @@ This link is pinned to one exact version (commit `2870a47ad650b9445bd00010ca99f6
 
 **[What it changes, its checks and evidence →](code-wrap-default/README.md)** · **Did it work for you? [Tell us](https://github.com/modjolt/modjolt/issues/new?template=it-worked.yml&title=Worked%3A%20modjolt/docusaurus-code-wrap-default%20on%20%3Csystem%3E)** (two minutes, optional) · Problems with this mod: open an issue here (no tokens, private URLs or credentials). ModJolt itself: [its repository](https://github.com/modjolt/modjolt).
 
-Made with [ModJolt](https://github.com/modjolt/modjolt): *Don't rebuild it. Make it yours.* Independent mod, not endorsed by the Docusaurus project; the code change follows Docusaurus's MIT licence ([UPSTREAM-LICENSE](code-wrap-default/UPSTREAM-LICENSE)); this repository's own files (checks, docs) are MIT ([LICENSE](LICENSE)).
+Made with [ModJolt](https://github.com/modjolt/modjolt), vibe modding: *Make the feature. Keep the change. Share the feature, not the fork.* Independent mod, not endorsed by the Docusaurus project; the code change follows Docusaurus's MIT licence ([UPSTREAM-LICENSE](code-wrap-default/UPSTREAM-LICENSE)); this repository's own files (checks, docs) are MIT ([LICENSE](LICENSE)).
 
 ---
 
