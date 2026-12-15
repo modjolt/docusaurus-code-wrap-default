@@ -5,7 +5,7 @@
 
 **Official ModJolt mod.** Not endorsed by the Docusaurus project.
 
-**Not a Mac install.** It has not been checked on Linux yet: the Debian 13 VM had no yarn (lab setup), so its install did not run.
+**Not yet checked on a Mac.** it installed on a Mac with 0.4.0-rc.6 (2026-12-15), but the feature was not tried there. Its checks need a browser, so they do not run on a Mac. It has not been checked on Linux yet: the Debian 13 VM had no yarn (lab setup), so its install did not run.
 
 ![Docusaurus docs page with a long code line wrapped inside the code block by default](images/wrapped-by-default.png)
 
@@ -19,7 +19,7 @@ In [Docusaurus](https://github.com/facebook/docusaurus) **v3.10.2**, a site-wide
 /plugin install modjolt --marketplace modjolt/modjolt
 ```
 
-**2.** On Linux, paste. It has not been checked there yet. On a Mac, this does not produce a running app.
+**2.** On Linux, paste. It has not been checked there yet. On a Mac it has not been checked yet.
 
 ```text
 Give me facebook/docusaurus with this exact mod: https://github.com/modjolt/docusaurus-code-wrap-default/tree/2870a47ad650b9445bd00010ca99f6beab677bbc/code-wrap-default and nothing else. Use ModJolt from its Claude Code plugin; if ModJolt is not installed, stop and ask me to run /plugin install modjolt --marketplace modjolt/modjolt first. Use a fresh copy of the docusaurus version the mod names. Show me what the mod changes and stop for my own approval before any third-party code runs. Then open the working app.
@@ -39,7 +39,7 @@ Nothing from the mod runs until you approve it in your own terminal. The link is
 
 | | Application runtime | Check record |
 |---|---|---|
-| macOS | Not supported. | Not recorded. Not run in the Mac Linux VM either. |
+| macOS | Not yet checked: it installed on a Mac with 0.4.0-rc.6 (2026-12-15), but the feature was not tried there. Its checks need a browser, so they do not run on a Mac. | Not recorded. |
 | Linux | The app can run on Linux. | Not recorded. The Debian 13 VM had no yarn (lab setup), so its install did not run. |
 
 Checked with Node.js 22. Yarn. Builds the app before its checks.
