@@ -11,6 +11,8 @@
 
 In [Docusaurus](https://github.com/facebook/docusaurus) **v3.10.2**, a site-wide `themeConfig.prism.wordWrap` option so code blocks start wrapped, with the per-block toggle kept.
 
+**Asked for in** [docusaurus #7875](https://github.com/facebook/docusaurus/issues/7875).
+
 ## Install
 
 **1.** Once, in Claude Code:
