@@ -5,8 +5,6 @@
 
 **Official ModJolt mod.** Not endorsed by the Docusaurus project.
 
-**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. Not tried on Linux yet.
-
 ![Docusaurus docs page with a long code line wrapped inside the code block by default](images/wrapped-by-default.png)
 
 In [Docusaurus](https://github.com/facebook/docusaurus) **v3.10.2**, a site-wide `themeConfig.prism.wordWrap` option so code blocks start wrapped, with the per-block toggle kept.
@@ -14,6 +12,8 @@ In [Docusaurus](https://github.com/facebook/docusaurus) **v3.10.2**, a site-wide
 **Asked for in** [docusaurus #7875](https://github.com/meta/docusaurus/issues/7875).
 
 ## Install
+
+**Runs on macOS.** Its checks need a browser, so they do not run on a Mac: ModJolt adds the mod and marks it NOT CHECKED ON THIS MAC. Not tried on Linux yet.
 
 **1.** Once, in Claude Code:
 
