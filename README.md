@@ -11,7 +11,7 @@
 
 In [Docusaurus](https://github.com/facebook/docusaurus) **v3.10.2**, a site-wide `themeConfig.prism.wordWrap` option so code blocks start wrapped, with the per-block toggle kept.
 
-**Asked for in** [docusaurus #7875](https://github.com/facebook/docusaurus/issues/7875).
+**Asked for in** [docusaurus #7875](https://github.com/meta/docusaurus/issues/7875).
 
 ## Install
 
@@ -31,7 +31,7 @@ Nothing from the mod runs until you approve it in your own terminal. The link is
 
 ## What it does and does not do
 
-`themeConfig.prism.wordWrap: true` wraps every code block by default, already in the server-rendered HTML. The existing word-wrap toggle still works per block, and `wordWrap=false` or `wordWrap` in a block's meta string overrides the site default. Checked in headless Chrome on a built site: wrapped with JavaScript off and after hydration, real toggle clicks change only that block, overrides work both ways, no console or hydration errors; a guard keeps 9 snapshots of code blocks (HTML, styles, scroll and button state) identical to stock without the option. theme-classic and theme-common tests pass (183, with 5 new). It follows the approach of the open upstream PR [#9349](https://github.com/facebook/docusaurus/pull/9349) and answers [docusaurus#7875](https://github.com/facebook/docusaurus/issues/7875).
+`themeConfig.prism.wordWrap: true` wraps every code block by default, already in the server-rendered HTML. The existing word-wrap toggle still works per block, and `wordWrap=false` or `wordWrap` in a block's meta string overrides the site default. Checked in headless Chrome on a built site: wrapped with JavaScript off and after hydration, real toggle clicks change only that block, overrides work both ways, no console or hydration errors; a guard keeps 9 snapshots of code blocks (HTML, styles, scroll and button state) identical to stock without the option. theme-classic and theme-common tests pass (183, with 5 new). It follows the approach of the open upstream PR [#9349](https://github.com/facebook/docusaurus/pull/9349) and answers [docusaurus#7875](https://github.com/meta/docusaurus/issues/7875).
 
 **Create.** Ask Claude to extend this mod and keep these checks. That stays on your machine until you share it.
 
